@@ -1,0 +1,43 @@
+import React, { useEffect, useRef, useState } from "react";
+import { Header } from "../Components/Header/Header";
+import Footer from "../Components/Footer/Footer";
+import { Outlet } from "react-router-dom";
+import Sidebar from "../Components/UI/Modal/Sidebar";
+
+function Layout() {
+  const sidebarRef = useRef(null)
+  const [showSidebar, setShowSidebar] = useState(false);
+  useEffect(() => {
+    if (showSidebar) {
+      document.body.style.overflow = "hidden"; 
+    } else {
+      document.body.style.overflow = ""; 
+    }
+    const handleClickOutside = (event) => {
+      // Check if the click was outside the sidebar (and not on the sidebar itself)
+      if (sidebarRef.current && !sidebarRef.current.contains(event.target)) {
+        setShowSidebar(false); // Close the sidebar
+      }
+    };
+
+    // Add event listener on mount
+    if (showSidebar) {
+      document.body.addEventListener("click", handleClickOutside);
+    }
+
+    // Cleanup the event listener on unmount or when sidebar closes
+    return () => {
+      document.body.removeEventListener("click", handleClickOutside);
+    };
+  }, [showSidebar]);
+  return (
+    <div>
+      <Header setShowSidebar={setShowSidebar} />
+      <Sidebar showSidebar={showSidebar} setShowSidebar={setShowSidebar} sidebarRef={sidebarRef} />
+      <Outlet />
+      <Footer />
+    </div>
+  );
+}
+
+export default Layout;

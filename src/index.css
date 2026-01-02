@@ -1,0 +1,15 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+
+@config "../tailwind.config.js";
+@import "tailwindcss";
+
+:root {
+    --primary: 1 21 46;
+    /* #01152E */
+    --secondary: 0 118 180;
+    /* #0076B4 */
+}
+
+html, body{
+    font-family: "Roboto"
+}
