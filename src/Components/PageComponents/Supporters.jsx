@@ -59,7 +59,7 @@ function Supporters() {
 
       <div
         ref={carouselRef}
-        className="flex gap-28 h-24 mt-16 overflow-hidden"
+        className="flex gap-10 md:gap-28 max-md:h-14 h-20 mt-12 overflow-hidden"
       >
         {[...partners, ...partners].map((logo, i) => (
           <img
