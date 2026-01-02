@@ -9,6 +9,8 @@ import Nabil from "../../assets/Nabil.jpg";
 import Partner1 from "../../assets/partner1.jpg";
 import Texas from "../../assets/Texas.jpg";
 import TU from "../../assets/TU.jpg";
+import HamroPatro from "../../assets/hamropatro.jpg";
+
 
 function Supporters() {
   const partners = [
@@ -22,6 +24,7 @@ function Supporters() {
     Partner1,
     Texas,
     TU,
+    HamroPatro,
   ];
 
   const carouselRef = useRef(null);
