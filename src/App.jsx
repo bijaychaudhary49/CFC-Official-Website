@@ -8,6 +8,7 @@ import OurImpact from "./Pages/OurImpact";
 import CertificateVerification from "./Pages/CertificateVerification";
 import Provinces from "./Pages/Provinces";
 import InternshipApplication from "./Pages/InternshipApplication";
+import DonateUs from "./Pages/DonateUs";
 
 function App() {
   return (
@@ -26,6 +27,10 @@ function App() {
           <Route
             path="/internship-application"
             element={<InternshipApplication />}
+          ></Route>
+          <Route
+            path="donate-us"
+            element={<DonateUs />}
           ></Route>
           <Route path="*" element={<Home />} />
         </Route>

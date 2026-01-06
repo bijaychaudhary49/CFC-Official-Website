@@ -1,20 +1,21 @@
 import React from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 
-function About() {
+function AboutSection() {
+  const location = useLocation()
   return (
     <section className="py-16 flex flex-col lg:flex-row justify-between items-center gap-24">
       <div>
         <div className="flex gap-2 items-center group cursor-pointer">
-          <div className="w-0 group-hover:w-15 h-0.5 bg-primary transition-all duration-300 ease-in "></div>
+          <div className="w-10 h-0.5 bg-primary transition-all duration-300 ease-in "></div>
           <h4 className="uppercase text-base font-medium">Know about us</h4>
         </div>
-        <div className="md:ml-16 py-8">
-          <h2 className="md:text-5xl text-4xl font-bold text-primary">
+        <div className=" py-4">
+          <h2 className="md:text-4xl text-3xl font-bold text-primary leading-tight">
             We are a movement of changemakers
           </h2>
 
-          <p className="py-8">
+          <p className="py-4 mb-12">
             “Code for Change” is a not-for-profit organization formed in
             collaboration with students from various colleges around the country
             with the aim of bringing IT students and industry professionals
@@ -27,7 +28,7 @@ function About() {
           </p>
           <Link
             to="/about"
-            className="px-8 py-3 outline-none border rounded-full text-base text-white bg-secondary cursor-pointer hover:bg-transparent hover:border-secondary hover:text-secondary transition"
+            className={`px-8 py-3 border-4 border-secondary rounded-full text-white bg-secondary hover:bg-secondary/70 hover:text-white transition ${location.pathname==="/about"?"hidden":"inline-block"}`}
           >
             Learn more
           </Link>
@@ -35,7 +36,6 @@ function About() {
       </div>
 
       <iframe
-       
         src="https://www.youtube.com/embed/ZIWp_LErmm0?si=4KAo1D607Rp4F8ra"
         title="YouTube video player"
         frameborder="0"
@@ -48,4 +48,4 @@ function About() {
   );
 }
 
-export default About;
+export default AboutSection;

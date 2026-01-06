@@ -1,9 +1,10 @@
 import React from 'react'
+import Banner from '../Components/UI/Banner'
 
 function CertificateVerification() {
   return (
     <div>
-      CertificateVerification
+      <Banner/>
     </div>
   )
 }
