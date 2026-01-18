@@ -8,6 +8,7 @@ import { FiSend } from "react-icons/fi";
 import { navItems } from "../Header/Header";
 
 function Footer() {
+  const importantLinks = navItems.filter((item)=>!["More"].includes(item.title))
   const socialMediaItems = [
     {
       icon: <FaFacebookF />,
@@ -75,7 +76,7 @@ function Footer() {
               Important Links
             </h3>
             <div className="flex flex-col gap-1 mt-8 text-white">
-              {navItems.map((val, i) => (
+              {importantLinks.map((val, i) => (
                 <Link
                   key={i}
                   to={val.path}

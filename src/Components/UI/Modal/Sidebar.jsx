@@ -1,9 +1,15 @@
-import React from "react";
+import React, { useState } from "react";
 import { IoMdClose } from "react-icons/io";
 import { navItems } from "../../Header/Header";
 import { Link, useLocation } from "react-router-dom";
+import { FiChevronDown } from "react-icons/fi";
+
 function Sidebar({ showSidebar, setShowSidebar, sidebarRef }) {
   const location = useLocation();
+  const sideBarItems = navItems.filter(
+    (items) => !["More"].includes(items.title)
+  );
+  // console.log(sideBarItems);
   return (
     <aside
       ref={sidebarRef}
@@ -22,11 +28,33 @@ function Sidebar({ showSidebar, setShowSidebar, sidebarRef }) {
       </div>
 
       <div className="flex flex-col gap-10 pt-10">
-        {navItems.map((val, i) => (
+        {[
+          ...sideBarItems,
+          {
+            title: "Certificate Verification",
+            path: "/certificate-verification",
+          },
+          {
+            title: "Internship Application",
+            path: "/internship-application",
+          },
+          {
+            title: "Gallery",
+            path: "/gallery",
+          },
+          {
+            title: "FAQ",
+            path: "/faq",
+          },
+          {
+            title: "Contact us",
+            path: "/contact-us",
+          },
+        ].map((val, i) => (
           <Link
             key={i}
             to={val.path}
-            className={`font-light text-lg hover:text-secondary transition ${
+            className={`font-light text-lg hover:text-secondary flex gap-1 items-center transition ${
               location.pathname === val.path ? "text-secondary" : "text-white"
             }`}
             onClick={() => {

@@ -2,6 +2,7 @@
 
 @config "../tailwind.config.js";
 @import "tailwindcss";
+@plugin "@tailwindcss/typography";
 
 :root {
     --primary: 1 21 46;
@@ -13,3 +14,4 @@
 html, body{
     font-family: "Roboto"
 }
+

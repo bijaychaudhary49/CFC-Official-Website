@@ -69,13 +69,13 @@ function Home() {
           {Works.map((val, i) => (
             <div
               key={i}
-              className="flex flex-col group hover:bg-primary hover:text-white items-center text-center bg-white rounded-xl p-8 shadow-secondary/10 hover:shadow-xl transition-all duration-200 ease-in cursor-pointer hover:-translate-y-2"
+              className="flex flex-col group hover:shadow-md items-center text-center bg-white rounded-xl p-8 shadow-secondary/20 transition-all duration-200 ease-in cursor-pointer hover:-translate-y-2"
             >
-              <div className="w-16 h-16 flex items-center justify-center bg-secondary/20 text-secondary text-3xl rounded-full mb-5 group-hover:text-white">
+              <div className="w-16 h-16 flex items-center justify-center bg-secondary/20 text-secondary text-3xl rounded-full mb-5 group-hover:text-white group-hover:bg-secondary">
                 {val.icon}
               </div>
               <h3 className="text-xl font-bold mb-3">{val.title}</h3>
-              <p className="text-gray-600 text-sm group-hover:text-white">{val.shortDisc}</p>
+              <p className="text-gray-600 text-sm ">{val.shortDisc}</p>
             </div>
           ))}
         </div>

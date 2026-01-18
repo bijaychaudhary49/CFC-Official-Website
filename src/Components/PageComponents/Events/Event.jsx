@@ -1,52 +1,21 @@
 import React from "react";
-import Event1 from "../../../assets/CodeFest2025.jpg";
+
 import { Link, useLocation } from "react-router-dom";
 import { FaCalendarAlt } from "react-icons/fa";
+import { EventData } from "../../../Data/EventData";
+
 
 function Event() {
   const location = useLocation();
 
-  const Events = [
-    {
-      id: 1,
-      title: "National Hackathon 2026",
-      date: "Jan 15, 2026",
-      description:
-        "Join us for a nationwide hackathon to innovate solutions for real-world problems.",
-      image: Event1,
-    },
-    {
-      id: 2,
-      title: "AI & Robotics Workshop",
-      date: "Feb 10, 2026",
-      description:
-        "Hands-on workshop on AI and Robotics for students and professionals.",
-      image: Event1,
-    },
-    {
-      id: 3,
-      title: "Tech Internship Fair",
-      date: "Mar 5, 2026",
-      description:
-        "Connect with top tech companies and explore internship opportunities.",
-      image: Event1,
-    },
-    {
-      id: 4,
-      title: "Social Impact Project Launch",
-      date: "Apr 1, 2026",
-      description:
-        "Kickoff event for our technology-driven social impact initiatives.",
-      image: Event1,
-    },
-  ];
 
-  const sortedEvents = [...Events].sort(
+
+  const sortedEvents = [...EventData].sort(
     (a, b) => new Date(b.date) - new Date(a.date)
   );
 
   const eventsToShow =
-    location.pathname === "/" ? sortedEvents.slice(0, 3) : Events;
+    location.pathname === "/" ? sortedEvents.slice(0, 3) : EventData;
 
   return (
     <div className="py-16 max-w-7xl mx-auto px-5">
@@ -74,7 +43,7 @@ function Event() {
         {eventsToShow.map((event) => (
           <div
             key={event.id}
-            className="bg-white rounded-lg shadow-lg overflow-hidden group hover:shadow-xl transition-shadow duration-300"
+            className="bg-white rounded-lg shadow-sm overflow-hidden group hover:shadow-lg transition-shadow duration-300"
           >
             {/* Event image */}
             <div className="h-48 w-full overflow-hidden">
@@ -97,7 +66,7 @@ function Event() {
                 <p className="text-gray-600 text-sm">{event.description}</p>
               </div>
 
-              <Link className="mt-4 self-start px-4 py-2 border border-secondary text-secondary rounded-full hover:bg-secondary hover:text-white transition">
+              <Link to={`/events/${event.id}-${event.slug}`} className="mt-4 self-start px-4 py-2 border border-secondary text-secondary rounded-full hover:bg-secondary hover:text-white transition">
                 Learn More
               </Link>
             </div>

@@ -1,26 +1,32 @@
 import { useEffect, useRef, useState } from "react";
 import { FaQuoteRight } from "react-icons/fa";
+import Avatar1 from "../../assets/Avatar1.png";
+import Avatar2 from "../../assets/Avatar2.png";
 
 const testimonials = [
   {
     id: 1,
     text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
     author: "Sunil Paudyal",
+    image: Avatar2,
   },
   {
     id: 2,
     text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
     author: "Bijay Chaudhary",
+    image: Avatar1,
   },
   {
     id: 3,
     text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
     author: "Arun Sama",
+    image: Avatar2,
   },
   {
     id: 4,
     text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
     author: "Ashish G.M",
+    image: Avatar1,
   },
 ];
 
@@ -127,25 +133,30 @@ export default function Testimonial() {
       {/* Carousel viewport */}
       <div className="relative">
         {/* Left Arrow */}
-        <button
-          onClick={prev}
-          className="absolute left-0 top-1/2 -translate-y-1/2 z-20 px-4.5 py-2 rounded-full bg-primary text-white cursor-pointer hover:bg-primary/70 border-4 border-primary"
-        >
-          ‹
-        </button>
+      <button
+  onClick={prev}
+  className="absolute left-0 top-1/2 -translate-y-1/2 z-20
+   rounded-full flex items-center justify-center
+ text-3xl px-5 py-2 bg-white/80 backdrop-blur-md border border-gray-200
+  shadow-lg hover:scale-110 transition-all duration-300 cursor-pointer"
+>
+  ‹
+</button>
 
-        {/* Right Arrow */}
-        <button
-          onClick={next}
-          className="absolute right-0 top-1/2 -translate-y-1/2 z-20 px-4.5 py-2 rounded-full bg-primary text-white cursor-pointer hover:bg-primary/70 border-4 border-primary"
-        >
-          ›
-        </button>
+<button
+  onClick={next}
+  className="absolute right-0 top-1/2 -translate-y-1/2 z-20
+   rounded-full flex items-center justify-center
+ text-3xl px-5 py-2 bg-white/80 backdrop-blur-md border border-gray-200
+  shadow-lg hover:scale-110 transition-all duration-300 cursor-pointer"
+>
+  ›
+</button>
 
-        <div
-          className="overflow-hidden mx-auto"
-          style={{ width: visible * SLIDE_SIZE - GAP }}
-        >
+<div
+  className="relative mx-auto overflow-x-hidden overflow-y-visible py-10"
+  style={{ width: visible * SLIDE_SIZE - GAP }}
+>
           <div
             ref={trackRef}
             className="flex"
@@ -158,35 +169,72 @@ export default function Testimonial() {
             {slides.map((item, i) => (
               <div
                 key={i}
-                className="shrink-0 border rounded-lg p-6 text-center flex flex-col justify-between bg-white"
-                style={{ width: CARD_WIDTH, minHeight: 260 }}
+                className="shrink-0 rounded-2xl p-7 flex flex-col justify-between
+  bg-linear-to-br from-white via-white to-gray-50
+  border border-gray-200/60
+  shadow-[0_0_10px_rgba(0,0,0,0.08)]
+  hover:shadow-[0_20px_50px_rgba(0,0,0,0.12)]
+  transition-all duration-500 hover:-translate-y-2"
+                style={{ width: CARD_WIDTH, minHeight: 320 }}
               >
-                <FaQuoteRight className="text-3xl mx-auto mb-4 text-primary" />
-                <p className="text-base leading-relaxed">{item.text}</p>
-                <div className="w-20 border my-4 mx-auto" />
-                <p className="font-semibold">{item.author}</p>
+                {/* Avatar */}
+                <div className="flex justify-center -mt-14">
+                  <div className="w-24 h-24 rounded-full p-0.5 bg-linear-to-tr from-primary to-purple-500 shadow-lg">
+                    <div className="w-full h-full rounded-full overflow-hidden bg-white">
+                      <img
+                        src={item.image}
+                        alt={item.author}
+                        className="w-full h-full object-cover"
+                      />
+                    </div>
+                  </div>
+                </div>
+
+                {/* Quote */}
+                <div className="mt-8 text-center relative">
+                  <FaQuoteRight className="absolute -top-10 right-2 text-5xl text-purple-100" />
+                  <p className="text-gray-700 leading-relaxed text-sm md:text-base">
+                    {item.text}
+                  </p>
+                </div>
+
+                {/* Divider */}
+                <div className="w-10 h-1 rounded-full bg-linear-to-r from-primary to-purple-500 mx-auto my-5" />
+
+                {/* Author */}
+                <div className="text-center">
+                  <p className="font-semibold text-gray-900 text-lg">
+                    {item.author}
+                  </p>
+                  <p className="text-xs tracking-wide uppercase text-gray-500">
+                    Community Member
+                  </p>
+                </div>
               </div>
             ))}
           </div>
         </div>
 
         {/* Dots */}
-        <div className="flex justify-center gap-2 mt-6">
-          {Array.from({ length: totalDots }).map((_, i) => (
-            <button
-              key={i}
-              onClick={() => {
-                if (animating) return;
-                setAnimating(true);
-                trackRef.current.style.transition = "transform 0.6s ease";
-                setIndex(visible + i);
-              }}
-              className={`w-3 h-3 rounded-full transition-all duration-300 ${
-                i === activeDot ? "bg-primary scale-125" : "bg-gray-300"
-              }`}
-            />
-          ))}
-        </div>
+       <div className="flex justify-center gap-3 mt-8">
+  {Array.from({ length: totalDots }).map((_, i) => (
+    <button
+      key={i}
+      onClick={() => {
+        if (animating) return;
+        setAnimating(true);
+        trackRef.current.style.transition = "transform 0.6s ease";
+        setIndex(visible + i);
+      }}
+      className={`h-2 rounded-full transition-all duration-500 ${
+        i === activeDot
+          ? "w-8 bg-primary"
+          : "w-2 bg-gray-300 hover:bg-gray-400"
+      }`}
+    />
+  ))}
+</div>
+
       </div>
     </section>
   );

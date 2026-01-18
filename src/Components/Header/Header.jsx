@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { RiMenu3Fill } from "react-icons/ri";
+import { FiChevronDown } from "react-icons/fi";
 
 const navItems = [
   {
@@ -24,12 +25,34 @@ const navItems = [
     path: "/our-impact",
   },
   {
-    title: "Certificate Verification",
-    path: "/certificate-verification",
+    title: "Blog",
+    path: "/blog",
   },
   {
-    title: "Internship Application",
-    path: "/internship-application",
+    title: "More",
+    path: "#",
+    subMenu: [
+      {
+        title: "Certificate Verification",
+        path: "/certificate-verification",
+      },
+      {
+        title: "Internship Application",
+        path: "/internship-application",
+      },
+      {
+        title: "Gallery",
+        path: "/gallery",
+      },
+      {
+        title: "FAQ",
+        path: "/faq",
+      },
+      {
+        title: "Contact us",
+        path: "/contact-us",
+      },
+    ],
   },
 ];
 
@@ -56,9 +79,9 @@ function Header({ setShowSidebar }) {
 
   return (
     <header
-      className={`sticky py-4 max-w-7xl px-5 mx-auto z-50 transition-all rounded-full duration-300 ${
+      className={`sticky py-2 max-w-7xl pr-3 pl-7 mx-auto z-50 transition-all rounded-full duration-300 ${
         scrolled
-          ? "bg-primary/40 backdrop-blur-sm top-5 border border-white/30"
+          ? "bg-primary/50 backdrop-blur-xs top-5 border border-white/30"
           : "bg-transparent top-0 border-none"
       }`}
     >
@@ -68,26 +91,53 @@ function Header({ setShowSidebar }) {
         </Link>
         <nav className="lg:gap-2 hidden lg:flex items-center">
           {navItems.map((val, i) => (
-            <Link
-              key={i}
-              to={val.path}
-              className={` hover:bg-primary py-1.5 px-4  rounded-full hover:text-white transition ease-in duration-200 ${
-                location.pathname === val.path
-                  ? "text-white bg-primary rounded-full"
-                  : scrolled
-                  ? "text-white"
-                  : "text-primary font-normal"
-              }
-             `}
-            >
-              {val.title}
-            </Link>
+            <div key={i} className="relative group">
+              <Link
+                to={val.path}
+                className={`hover:bg-primary/40 py-1  px-4 flex items-center gap-1 rounded-full hover:text-white transition duration-200
+          ${
+            location.pathname === val.path
+              ? "text-white bg-primary/50 border-2 border-primary"
+              : scrolled
+              ? "text-white"
+              : "text-primary"
+          }`}
+              >
+                {val.title}
+                {val.subMenu && <FiChevronDown className="text-lg" />}
+              </Link>
+
+              {/* Dropdown */}
+              {val.subMenu && (
+                <div className="absolute left-0 top-full pt-4 group-hover:block invisible group-hover:visible">
+                  <div
+                    className="relative w-60 overflow-hidden bg-primary/50 text-white shadow-xl rounded-2xl border border-white
+                    h-0 group-hover:h-62 transition-all duration-300 ease-in-out"
+                  >
+                    <div className="flex flex-col p-2">
+                      {val.subMenu.map((subItem, idx) => (
+                        <Link
+                          key={idx}
+                          to={subItem.path}
+                          className="block px-4 py-3 hover:bg-slate-700 rounded-xl transition-colors whitespace-nowrap font-medium text-sm"
+                        >
+                          {subItem.title}
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              )}
+            </div>
           ))}
         </nav>
+
         <div className="flex gap-5 items-center">
           <Link
             to="/register"
-            className="px-7 py-3 border-4 border-secondary rounded-full text-white bg-secondary hover:bg-secondary/70 hover:text-white transition"
+            className={`px-7 py-2.5 border-2 border-secondary rounded-full text-white hover:bg-secondary/50 hover:text-white transition ${
+              scrolled ? "bg-secondary/70" : "bg-secondary"
+            }`}
           >
             Join us
           </Link>
@@ -96,7 +146,7 @@ function Header({ setShowSidebar }) {
               scrolled ? "text-white !important" : "text-primary"
             }`}
             onClick={(event) => {
-              console.log("hello");
+              // console.log("hello");
               event.stopPropagation();
               setShowSidebar(true);
             }}

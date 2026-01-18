@@ -3,15 +3,16 @@ import { Header } from "../Components/Header/Header";
 import Footer from "../Components/Footer/Footer";
 import { Outlet } from "react-router-dom";
 import Sidebar from "../Components/UI/Modal/Sidebar";
+import BackToTop from "../Components/UI/BackToTop";
 
 function Layout() {
-  const sidebarRef = useRef(null)
+  const sidebarRef = useRef(null);
   const [showSidebar, setShowSidebar] = useState(false);
   useEffect(() => {
     if (showSidebar) {
-      document.body.style.overflow = "hidden"; 
+      document.body.style.overflow = "hidden";
     } else {
-      document.body.style.overflow = ""; 
+      document.body.style.overflow = "";
     }
     const handleClickOutside = (event) => {
       // Check if the click was outside the sidebar (and not on the sidebar itself)
@@ -33,8 +34,13 @@ function Layout() {
   return (
     <div>
       <Header setShowSidebar={setShowSidebar} />
-      <Sidebar showSidebar={showSidebar} setShowSidebar={setShowSidebar} sidebarRef={sidebarRef} />
+      <Sidebar
+        showSidebar={showSidebar}
+        setShowSidebar={setShowSidebar}
+        sidebarRef={sidebarRef}
+      />
       <Outlet />
+      <BackToTop />
       <Footer />
     </div>
   );
