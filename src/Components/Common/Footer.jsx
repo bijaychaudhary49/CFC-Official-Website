@@ -5,7 +5,7 @@ import { FaYoutube } from "react-icons/fa";
 import { FaLinkedinIn } from "react-icons/fa";
 import { FaTwitter } from "react-icons/fa";
 import { FiSend } from "react-icons/fi";
-import { navItems } from "../Header/Header";
+import { navItems } from "./Header";
 
 function Footer() {
   const importantLinks = navItems.filter((item)=>!["More"].includes(item.title))

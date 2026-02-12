@@ -8,8 +8,6 @@ import { EventData } from "../../../Data/EventData";
 function Event() {
   const location = useLocation();
 
-
-
   const sortedEvents = [...EventData].sort(
     (a, b) => new Date(b.date) - new Date(a.date)
   );

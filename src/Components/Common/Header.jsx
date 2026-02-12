@@ -62,7 +62,7 @@ function Header({ setShowSidebar }) {
 
   useEffect(() => {
     const handleScroll = () => {
-      if (window.scrollY > 50) {
+      if (window.scrollY > 20) {
         // Change 50 to your desired scroll position
         setScrolled(true);
       } else {
@@ -94,10 +94,10 @@ function Header({ setShowSidebar }) {
             <div key={i} className="relative group">
               <Link
                 to={val.path}
-                className={`hover:bg-primary/40 py-1  px-4 flex items-center gap-1 rounded-full hover:text-white transition duration-200
+                className={`hover:bg-primary py-1  px-4 flex items-center gap-1 rounded-full hover:text-white transition duration-200
           ${
             location.pathname === val.path
-              ? "text-white bg-primary/50 border-2 border-primary"
+              ? "text-white bg-primary border-2 border-primary"
               : scrolled
               ? "text-white"
               : "text-primary"
@@ -111,7 +111,7 @@ function Header({ setShowSidebar }) {
               {val.subMenu && (
                 <div className="absolute left-0 top-full pt-4 group-hover:block invisible group-hover:visible">
                   <div
-                    className="relative w-60 overflow-hidden bg-primary/50 text-white shadow-xl rounded-2xl border border-white
+                    className="relative w-60 overflow-hidden bg-primary text-white shadow-xl rounded-2xl border border-white
                     h-0 group-hover:h-62 transition-all duration-300 ease-in-out"
                   >
                     <div className="flex flex-col p-2">

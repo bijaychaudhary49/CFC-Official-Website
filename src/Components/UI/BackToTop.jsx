@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { GoArrowUp } from "react-icons/go";
+import { BsArrowUp } from "react-icons/bs";
 
 function BackToTop() {
   const [scrollPercent, setScrollPercent] = useState(0);
@@ -12,14 +12,12 @@ function BackToTop() {
         document.documentElement.scrollHeight -
         document.documentElement.clientHeight;
 
-      if (docHeight <= 0) return;
-
-      const percent = Math.min((scrollTop / docHeight) * 100, 100);
+      const percent = (scrollTop / docHeight) * 100;
       setScrollPercent(percent);
-      setVisible(scrollTop > 50);
+      setVisible(scrollTop > 100);
     };
 
-    window.addEventListener("scroll", handleScroll, { passive: true });
+    window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
@@ -30,33 +28,22 @@ function BackToTop() {
   return (
     <div
       onClick={scrollToTop}
-      className={`fixed bottom-6 right-5 z-50  cursor-pointer 
-        ${
-          visible
-            ? "opacity-100 scale-100"
-            : "opacity-0 scale-90 pointer-events-none"
-        }
+      className={`fixed bottom-8 right-8 z-50 cursor-pointer transition-all duration-300
+        ${visible ? "opacity-100 scale-100" : "opacity-0 scale-90 pointer-events-none"}
       `}
     >
       <div
-        className="relative w-16 h-16 hover:-translate-y-4 rounded-full transition-all duration-300 box-border overflow-hidden
-        bg-white/20 backdrop-blur-sm
-        border-2 border-white/10
-        shadow-lg shadow-black/20
-        flex items-center justify-center
-      "
+        className="relative w-12 h-12 rounded-full flex items-center justify-center"
+        style={{
+          background: `conic-gradient(
+              #0076B4 ${scrollPercent}%,
+              #e5e7eb ${scrollPercent}%
+            )`,
+        }}
       >
-        {/* Water Fill */}
-        <div
-          className="absolute bottom-0 left-0 w-full bg-linear-to-br from-primary to-purple-500"
-          style={{ height: `${scrollPercent}%` }}
-        />
-
-        {/* Glass highlight */}
-        <div className="absolute inset-0 rounded-full bg-linear-to-br from-primary/30 to-transparent pointer-events-none" />
-
-        {/* Arrow */}
-        <GoArrowUp className="relative z-10 text-3xl text-stone-100" />
+        <div className="bg-white w-11 h-11 rounded-full flex justify-center items-center">
+          <BsArrowUp className="text-2xl rounded-full text-secondary" />
+        </div>
       </div>
     </div>
   );

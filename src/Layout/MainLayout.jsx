@@ -1,11 +1,11 @@
 import React, { useEffect, useRef, useState } from "react";
-import { Header } from "../Components/Header/Header";
-import Footer from "../Components/Footer/Footer";
+import { Header } from "../Components/Common/Header";
+import Footer from "../Components/Common/Footer";
 import { Outlet } from "react-router-dom";
 import Sidebar from "../Components/UI/Modal/Sidebar";
 import BackToTop from "../Components/UI/BackToTop";
 
-function Layout() {
+function MainLayout() {
   const sidebarRef = useRef(null);
   const [showSidebar, setShowSidebar] = useState(false);
   useEffect(() => {
@@ -41,9 +41,9 @@ function Layout() {
       />
       <Outlet />
       <BackToTop />
-      <Footer />
+     <Footer/>
     </div>
   );
 }
 
-export default Layout;
+export default MainLayout;

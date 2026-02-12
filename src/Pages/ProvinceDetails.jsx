@@ -1,188 +1,236 @@
 import React from "react";
 import { useParams, Link } from "react-router-dom";
-import { FiUsers, FiCalendar, FiAward, FiArrowLeft } from "react-icons/fi";
+import {
+  FiUsers,
+  FiCalendar,
+  FiAward,
+  FiArrowLeft,
+  FiMapPin,
+  FiActivity,
+} from "react-icons/fi";
 import { EventData } from "../Data/EventData";
+import { provinces } from "./Provinces";
 
 const ProvinceDetails = () => {
-  console.log(EventData);
   const { provinceName } = useParams();
 
-  // Clean up the name for display (e.g., "lb-karnali" -> "LB Karnali")
   const displayName = provinceName
     .replace(/-/g, " ")
     .replace(/\b\w/g, (l) => l.toUpperCase());
 
-  const provinceEvent = EventData.filter(
-    (event) => event.province.toLowerCase() === displayName.toLowerCase()
+  const activeProvince = provinces.find(
+    (p) => p.name.toLowerCase() === displayName.toLowerCase(),
   );
-  console.log(provinceEvent);
+
+  const provinceEvent = EventData.filter(
+    (event) => event.province.toLowerCase() === displayName.toLowerCase(),
+  );
+
+  const themeColor = activeProvince?.colorCode;
 
   return (
-    <div className="min-h-screen bg-white">
-      {/* 1. Dynamic Hero Section */}
-      <section className="relative h-[60vh] flex items-center justify-center overflow-hidden bg-primary">
-        <div className="absolute inset-0 opacity-30">
+    <div className="min-h-screen bg-[#FAFAFA] text-slate-900 font-sans selection:bg-blue-100">
+      {/* 1. Cinematic Hero Section */}
+      <section className="relative h-[75vh] flex items-center justify-center overflow-hidden bg-slate-900">
+        <div className="absolute inset-0 z-0">
           <img
-            src={`https://images.unsplash.com/photo-1521737604893-d14cc237f11d?q=80&w=1600&auto=format&fit=crop`}
-            className="w-full h-full object-cover"
+            src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?q=80&w=2000"
+            className="w-full h-full object-cover opacity-60 scale-105 animate-subtle-zoom"
             alt="Hero Background"
           />
-          <div className="absolute inset-0 bg-linear-to-b from-primary/60 to-primary" />
+          {/* Dynamic Gradient Overlay */}
+          <div
+            className="absolute inset-0 mix-blend-multiply opacity-70"
+            style={{ backgroundColor: themeColor }}
+          />
+          {/* <div className="absolute inset-0 bg-gradient-to-b from-black/20 via-transparent to-[#FAFAFA]" /> */}
         </div>
 
-        <div className="relative z-10 text-center px-6">
+        <div className="relative z-10 text-center px-6 max-w-4xl">
           <Link
             to="/provinces"
-            className="text-secondary flex items-center justify-center gap-2 mb-6 hover:underline"
+            className="inline-flex items-center gap-2 mb-8 px-6 py-2 rounded-full bg-white/10 backdrop-blur-md text-white text-xs font-black uppercase tracking-[0.3em] border border-white/20 hover:bg-white/20 transition-all"
           >
-            <FiArrowLeft /> Back to All Provinces
+            <FiArrowLeft /> Back to Network
           </Link>
-          <h1 className="text-5xl md:text-7xl font-black text-white mb-4 uppercase tracking-tighter">
-            {displayName} <span className="text-secondary">Chapter</span>
+          <h1 className="text-6xl md:text-9xl font-black text-white mb-6 uppercase tracking-tightest leading-none">
+            {displayName}
+            <span className="block text-3xl md:text-5xl font-light opacity-70 tracking-normal mt-4 italic font-serif lowercase">
+              Chapter
+            </span>
           </h1>
-          <p className="text-blue-100 text-lg max-w-2xl mx-auto">
-            Leading the digital transformation and community building in the
-            heart of {displayName}.
-          </p>
+        </div>
+
+        {/* Floating Watermark */}
+        <div className="absolute -bottom-10 -right-10 text-[25rem] font-black text-white/[0.03] select-none pointer-events-none leading-none">
+          {displayName[0]}
         </div>
       </section>
 
-      {/* 2. Tenure & Stats Section */}
-      <section className="max-w-7xl mx-auto px-6 -mt-16 relative z-20">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+      {/* 2. Floating Stats Glass-morphism */}
+      <section className="max-w-7xl mx-auto px-6 -mt-24 relative z-30">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-6">
           <StatCard
             icon={<FiUsers />}
-            label="Total Members"
+            label="Total Impact"
             value="120+"
-            color="bg-white"
+            accent={themeColor}
           />
           <StatCard
             icon={<FiCalendar />}
-            label="Events Held"
+            label="Initiatives"
             value="24"
-            color="bg-white"
+            accent={themeColor}
           />
           <StatCard
             icon={<FiAward />}
-            label="Tenure Year"
-            value="2024/25"
-            color="bg-white"
+            label="Tenure Cycle"
+            value="24/25"
+            accent={themeColor}
           />
           <StatCard
-            icon={<FiUsers />}
-            label="Active CRs"
+            icon={<FiActivity />}
+            label="CR Network"
             value="18"
-            color="bg-secondary text-white"
+            accent={themeColor}
           />
         </div>
       </section>
 
-      {/* 3. General Information & CR Section */}
-      <section className="max-w-7xl mx-auto px-6 py-24 grid lg:grid-cols-2 gap-16 items-center">
-        <div>
-          <h2 className="text-4xl font-bold text-gray-900 mb-6">
-            About the Chapter
+      {/* 3. Narrative & Visual Split */}
+      <section className="max-w-7xl mx-auto px-6 py-32 grid lg:grid-cols-2 gap-24 items-center">
+        <div className="order-2 lg:order-1">
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slate-100 text-slate-500 text-[10px] font-bold uppercase tracking-widest mb-6">
+            <FiMapPin style={{ color: themeColor }} /> Regional Presence
+          </div>
+          <h2 className="text-5xl font-black text-slate-900 mb-8 tracking-tighter leading-[1.1]">
+            Bridging the gap in <br />
+            <span style={{ color: themeColor }}>Digital Excellence.</span>
           </h2>
-          <p className="text-gray-600 leading-relaxed mb-6">
-            The {displayName} chapter of Code for Change was established to
-            foster a collaborative environment for IT students. Our tenure has
-            focused on bridging the gap between theoretical syllabus and
-            industrial requirements.
+          <p className="text-lg text-slate-500 leading-relaxed mb-10 font-medium">
+            The {displayName} chapter is more than a team; it’s a high-velocity
+            incubator. We bridge the critical divide between theoretical
+            curriculum and global industrial standards for IT students.
           </p>
-          <div className="space-y-4">
-            <div className="flex items-center gap-4 p-4 bg-gray-50 rounded-2xl border border-gray-100">
-              <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center text-primary font-bold">
-                CR
-              </div>
-              <div>
-                <p className="font-bold text-gray-800">
-                  Class Representatives (CR)
-                </p>
-                <p className="text-sm text-gray-500">
-                  Connecting over 15+ local colleges to our core mission.
-                </p>
-              </div>
+
+          <div className="p-8 rounded-[2.5rem] bg-white border border-slate-100 shadow-2xl shadow-slate-200/50 flex gap-6 items-center group hover:border-slate-200 transition-colors">
+            <div
+              className="w-16 h-16 rounded-2xl flex items-center justify-center text-white text-2xl shadow-lg shrink-0 group-hover:scale-110 transition-transform"
+              style={{ backgroundColor: themeColor }}
+            >
+              CR
+            </div>
+            <div>
+              <h4 className="font-bold text-slate-900 text-lg">
+                Class Representatives
+              </h4>
+              <p className="text-slate-500 text-sm font-medium">
+                Connecting 15+ premium institutions to our core mission.
+              </p>
             </div>
           </div>
         </div>
-        <div className="grid grid-cols-2 gap-4">
-          <img
-            src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=500&h=600&fit=crop"
-            className="rounded-3xl shadow-lg mt-8"
-            alt="Team Work"
-          />
-          <img
-            src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?q=80&w=500&h=600&fit=crop"
-            className="rounded-3xl shadow-lg"
-            alt="Meeting"
-          />
+
+        <div className="order-1 lg:order-2 relative">
+          {/* Artistic Image Stack */}
+          <div className="relative z-10 grid grid-cols-2 gap-4">
+            <img
+              src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=500"
+              className="rounded-[2.5rem] shadow-2xl translate-y-12"
+              alt="Collab"
+            />
+            <img
+              src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?q=80&w=500"
+              className="rounded-[2.5rem] shadow-2xl"
+              alt="Code"
+            />
+          </div>
+          {/* Background Accent Deco */}
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full bg-slate-100 -rotate-6 rounded-[3rem] -z-10" />
         </div>
       </section>
 
-      {/* 4. Tenure Progress Section */}
-      <section className="bg-gray-50 py-20 px-6">
-        <div className="max-w-7xl mx-auto">
-          <h2 className="text-3xl font-bold mb-12 text-center text-gray-900">
-            Current Tenure Goals
+      {/* 4. Progress Roadmap */}
+      <section className="py-32 bg-slate-900 relative overflow-hidden">
+        <div className="max-w-7xl mx-auto px-6 relative z-10">
+          <h2 className="text-4xl font-black mb-16 text-white text-center tracking-tight">
+            Strategic Roadmap
           </h2>
-          <div className="grid md:grid-cols-3 gap-8 text-center">
+          <div className="grid md:grid-cols-3 gap-12">
             {["Awareness", "Skill Building", "Placement"].map((goal, i) => (
               <div
                 key={i}
-                className="p-8 bg-white rounded-3xl shadow-sm border border-gray-100"
+                className="relative p-10 rounded-[2.5rem] bg-white/5 border border-white/10 backdrop-blur-sm group hover:bg-white/10 transition-all"
               >
-                <div className="text-primary text-4xl font-black opacity-10 mb-2">
+                <span className="text-6xl font-black absolute -top-8 -left-4 text-white/5 group-hover:text-white/10 transition-colors">
                   0{i + 1}
-                </div>
-                <h4 className="text-xl font-bold mb-3">{goal}</h4>
-                <div className="w-full bg-gray-100 h-2 rounded-full overflow-hidden">
+                </span>
+                <h4 className="text-xl font-bold mb-6 text-white">{goal}</h4>
+                <div className="w-full bg-white/10 h-1.5 rounded-full overflow-hidden">
                   <div
-                    className="bg-secondary h-full"
-                    style={{ width: `${80 - i * 20}%` }}
+                    className="h-full rounded-full"
+                    style={{
+                      width: `${80 - i * 20}%`,
+                      backgroundColor: themeColor,
+                      boxShadow: `0 0 20px ${themeColor}66`,
+                    }}
                   />
                 </div>
+                <p className="text-white/40 text-[10px] mt-4 font-black uppercase tracking-widest">
+                  Target Reach: {80 - i * 20}%
+                </p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* 5. Team Section */}
-      <section className="max-w-7xl mx-auto px-6 py-24">
-        <h2 className="text-4xl font-bold text-center mb-16">
-          The Chapter Leadership
-        </h2>
-        <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-8">
+      {/* 5. Team - Modern Executive Look */}
+      <section className="max-w-7xl mx-auto px-6 py-32">
+        <div className="flex flex-col md:flex-row justify-between items-end mb-20 gap-4">
+          <h2 className="text-5xl font-black text-slate-900 tracking-tight">
+            The Leadership
+          </h2>
+          <p className="text-slate-400 font-bold uppercase text-[10px] tracking-[0.3em]">
+            Board of Executives
+          </p>
+        </div>
+        <div className="grid grid-cols-2 md:grid-cols-5 gap-12">
           {[...Array(5)].map((_, i) => (
             <div key={i} className="text-center group">
-              <div className="relative w-32 h-32 mx-auto mb-4">
-                <div className="absolute inset-0 bg-secondary rounded-full rotate-6 group-hover:rotate-12 transition-transform" />
+              <div className="relative mb-6">
+                <div className="absolute inset-0 rounded-full scale-110 border-2 border-dashed border-slate-200 group-hover:rotate-45 group-hover:border-slate-400 transition-all duration-700" />
                 <img
-                  src={`https://i.pravatar.cc/150?u=${i}`}
-                  className="relative w-32 h-32 rounded-full object-cover grayscale group-hover:grayscale-0 transition-all border-2 border-white"
+                  src={`https://i.pravatar.cc/300?u=${i + activeProvince?.name}`}
+                  className="relative w-full aspect-square rounded-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500 shadow-xl"
                   alt="Team"
                 />
               </div>
-              <h4 className="font-bold">Team Member Name</h4>
-              <p className="text-xs text-primary font-bold uppercase">
-                Executive Member
+              <h4 className="font-black text-slate-900 tracking-tight">
+                Alex Jhonson
+              </h4>
+              <p
+                className="text-[10px] font-black uppercase tracking-widest mt-1"
+                style={{ color: themeColor }}
+              >
+                Chapter Lead
               </p>
             </div>
           ))}
         </div>
       </section>
 
-      {/* 6. Recent Events Gallery */}
+      {/* 6. Gallery - Vertical "Cinema" Style */}
       <section className="max-w-7xl mx-auto px-6 py-24 border-t">
         <div className=" mb-12">
           <div className="flex justify-between items-center">
             <h2 className="text-4xl font-bold text-gray-900">
-              Events in {displayName}
+              Events in <span style={{ color: themeColor }}>{displayName}</span>
             </h2>
-          <span className="bg-gray-100 px-4 py-2 rounded-full text-sm font-bold text-gray-600">
-            {provinceEvent.length}{" "}
-            {provinceEvent.length > 1 ? "Events" : "Event"}
-          </span>
+            <span className="bg-gray-100 px-4 py-2 rounded-full uppercase tracking-widest text-sm font-bold text-gray-600">
+              {provinceEvent.length}{" "}
+              {provinceEvent.length > 1 ? "Events" : "Event"}
+            </span>
           </div>
           <p className="text-gray-500 mt-2">
             Impactful sessions conducted by this chapter.
@@ -190,7 +238,8 @@ const ProvinceDetails = () => {
         </div>
         <div className="grid md:grid-cols-3 gap-6">
           {provinceEvent.map((event, i) => (
-            <Link to={`/events/${event.id}-${event.slug}`}
+            <Link
+              to={`/events/${event.id}-${event.slug}`}
               key={i}
               className="group cursor-pointer overflow-hidden rounded-3xl relative aspect-video"
             >
@@ -199,9 +248,9 @@ const ProvinceDetails = () => {
                 className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
                 alt="Event"
               />
-              <div className="absolute inset-0 bg-linear-to-t from-black/80 via-transparent to-transparent flex flex-col justify-end p-6">
-                <p className="text-white font-bold text-sm">{event.date}</p>
-                <h4 className="text-white text-xl font-bold">{event.title}</h4>
+              <div className="absolute inset-0 bg-linear-to-t from-black/70 to-transparent flex flex-col justify-end p-6">
+                <p className="text-white font-medium text-sm uppercase tracking-widest">{event.date}</p>
+                <h4 className="text-white text-xl font-bold uppercase">{event.title}</h4>
               </div>
             </Link>
           ))}
@@ -211,14 +260,19 @@ const ProvinceDetails = () => {
   );
 };
 
-// Helper Component for Stats
-const StatCard = ({ icon, label, value, color }) => (
-  <div
-    className={`${color} p-6 rounded-3xl shadow-xl flex flex-col items-center text-center border border-gray-100`}
-  >
-    <div className="text-2xl mb-2 opacity-80">{icon}</div>
-    <p className="text-3xl font-black mb-1">{value}</p>
-    <p className="text-[10px] uppercase font-bold tracking-widest opacity-60">
+// Premium Stat Card
+const StatCard = ({ icon, label, value, accent }) => (
+  <div className="bg-white/80 backdrop-blur-xl p-8 rounded-[2.5rem] shadow-2xl shadow-slate-200/50 flex flex-col items-center text-center border border-white group hover:-translate-y-2 transition-all">
+    <div
+      className="text-2xl mb-4 transition-transform group-hover:scale-110"
+      style={{ color: accent }}
+    >
+      {icon}
+    </div>
+    <p className="text-4xl font-black mb-1 text-slate-900 tracking-tighter italic">
+      {value}
+    </p>
+    <p className="text-[9px] uppercase font-black tracking-[0.2em] text-slate-400">
       {label}
     </p>
   </div>
